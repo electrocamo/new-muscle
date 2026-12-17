@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
 import type { OrderStatus, StoredOrder } from "@/lib/wompi/types";
@@ -57,4 +57,40 @@ export async function updateOrderStatus(input: {
   };
   await saveOrder(next);
   return next;
+}
+
+export async function listOrders() {
+  await ensureOrdersDir();
+  const files = await readdir(ORDERS_DIR);
+  const orders: StoredOrder[] = [];
+
+  for (const file of files) {
+    if (!file.endsWith(".json")) continue;
+    try {
+      const raw = await readFile(path.join(ORDERS_DIR, file), "utf8");
+      const order = JSON.parse(raw) as StoredOrder;
+      if (!order?.reference || !Array.isArray(order.lines)) continue;
+      orders.push(order);
+    } catch {
+      continue;
+    }
+  }
+
+  orders.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  return orders;
+}
+
+export async function attachSaleToOrder(reference: string, saleId: string) {
+  const order = await getOrder(reference);
+  if (!order) return null;
+  if (order.saleId && order.saleId !== saleId) return { conflict: true as const, order };
+
+  const next: StoredOrder = {
+    ...order,
+    saleId,
+    collectedAt: order.collectedAt ?? new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+  await saveOrder(next);
+  return { conflict: false as const, order: next };
 }

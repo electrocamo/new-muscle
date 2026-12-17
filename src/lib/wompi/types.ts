@@ -38,6 +38,8 @@ export type StoredOrder = {
   transactionId?: string;
   paymentMethodType?: string;
   customerEmail?: string;
+  saleId?: string;
+  collectedAt?: string;
 };
 
 export type CheckoutSessionResponse = {

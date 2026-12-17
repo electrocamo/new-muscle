@@ -8,6 +8,17 @@ Tienda New Muscle (Next.js) con checkout Wompi.
 
 Los pedidos pendientes/aprobados se guardan en `.data/orders/`.
 
+## Caja
+
+Los administradores cobran en `/admin`.
+
+1. Define `ADMIN_PASSWORD` en `.env` (mínimo 8 caracteres) y reinicia el servidor.
+2. En **Caja** arma la venta con productos del catálogo o con una orden de la plataforma.
+3. Elige el origen (en mostrador, domicilio, QR o plataforma), ingresa los billetes y registra el cobro.
+4. **Ventas** muestra cada cobro con su origen, el pago y la devuelta.
+
+Las ventas quedan en `.data/sales/`.
+
 ## Getting Started
 
 First, run the development server:
