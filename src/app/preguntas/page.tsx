@@ -36,6 +36,12 @@ export default function FaqPage() {
           ],
         },
         {
+          heading: "¿Cómo pago?",
+          paragraphs: [
+            "Desde el carrito completas tus datos de envío y abres Wompi. Puedes pagar con tarjeta, PSE, Nequi o Bancolombia. Al terminar vuelves a una pantalla con la referencia del pedido.",
+          ],
+        },
+        {
           heading: "¿Esto reemplaza una consulta médica?",
           paragraphs: [
             "No. Son suplementos. Si estás embarazada, tomas medicación o tienes una condición diagnosticada, consulta antes con un profesional de la salud.",

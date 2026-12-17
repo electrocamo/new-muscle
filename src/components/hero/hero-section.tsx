@@ -33,14 +33,21 @@ const shadowSlide = {
 const tilt =
   "relative h-full rotate-[10deg] transition-transform duration-500 group-hover:rotate-[7deg] group-hover:scale-[1.03]";
 
-const reelSlugs = ["ar-creatine","creatina-monohidrato", "supreme-gomas-multivitaminico","bcaa-2-1-1", "magnesio-bisglicinato"] as const;
+const reelSlugs = [
+  "ar-creatine",
+  "whey-gold-standard-2lb",
+  "creatina-monohidrato-sin-sabor-100ser-creapure",
+  "supreme-gomas-multivitaminico",
+  "bcaa-2-1-1-sabore-fresa-watermelon-30serv-aminoacidos",
+  "magnesio-bisglicinato-60caps",
+] as const;
 
 const heroSlides = [
   {
     id: "gold-standard",
     src: "/hero/gold-standard.png",
     alt: "Tarro de Optimum Nutrition Gold Standard 100% Whey Protein, sabor vainilla",
-    href: "/producto/whey-isolate",
+    href: "/producto/whey-gold-standard-2lb",
     name: "Gold Standard",
   },
   ...reelSlugs.flatMap((slug) => {

@@ -1,4 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Tienda New Muscle (Next.js) con checkout Wompi.
+
+## Wompi
+
+1. Copia `.env.example` a `.env` y completa las llaves del [dashboard Wompi](https://comercios.wompi.co/).
+2. En el dashboard, configura la URL de eventos a `https://TU_DOMINIO/api/wompi/events` (sandbox y producción por separado).
+3. `NEXT_PUBLIC_APP_URL` debe ser la URL pública HTTPS del sitio (Wompi redirige a `/pago/resultado`).
+
+Los pedidos pendientes/aprobados se guardan en `.data/orders/`.
 
 ## Getting Started
 

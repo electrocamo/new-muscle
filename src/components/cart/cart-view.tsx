@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckoutPanel } from "@/components/cart/checkout-panel";
 import { shippingPolicy } from "@/data/site";
 import { useCart } from "@/lib/cart-context";
 import { getProduct } from "@/lib/catalog";
@@ -7,7 +8,11 @@ import { formatMoney } from "@/lib/money";
 import Image from "next/image";
 import Link from "next/link";
 
-export function CartView() {
+type CartViewProps = {
+  wompiConfigured: boolean;
+};
+
+export function CartView({ wompiConfigured }: CartViewProps) {
   const { lines, setQuantity, removeItem, clear } = useCart();
   const detailed = lines.flatMap((line) => {
     const product = getProduct(line.slug);
@@ -77,9 +82,7 @@ export function CartView() {
             <dd>{formatMoney(subtotal + shipping)}</dd>
           </div>
         </dl>
-        <p className="mt-4 text-xs leading-relaxed text-white/60">
-          El pago en línea no está activo. Esta tienda no solicita datos de tarjeta. Los precios ya incluyen la oferta de la ficha.
-        </p>
+        <CheckoutPanel configured={wompiConfigured} />
         <button type="button" onClick={clear} className="mt-5 cursor-pointer text-xs font-semibold tracking-[0.14em] text-white/70 uppercase hover:text-white">
           Vaciar carrito
         </button>

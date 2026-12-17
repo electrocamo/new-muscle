@@ -3,6 +3,7 @@ export const brand = {
   tagline: "Suplementación deportiva con responsabilidad.",
   email: "hola@newmuscle.com",
   privacyEmail: "privacidad@newmuscle.com",
+  whatsapp: "+573245665520",
   hours: "Lunes a viernes, 8:00 a 18:00 (hora Colombia)",
   city: "Medellín, Colombia",
 };

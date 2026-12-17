@@ -12,11 +12,18 @@ export default function TermsPage() {
     <InfoPage
       eyebrow="Legal"
       title="Términos"
-      lede="Al usar la tienda aceptas estas condiciones. La compra se confirma solo cuando el pago en línea esté disponible y el pedido quede aceptado."
+      lede="Al usar la tienda aceptas estas condiciones. La compra se confirma cuando Wompi aprueba el pago y el pedido queda registrado."
       sections={[
         {
           heading: "Precios y campañas",
           paragraphs: [legalNotes.prices, legalNotes.codes, "Podemos corregir un error evidente de precio antes de aceptar el pedido y te avisamos para que decidas si sigues."],
+        },
+        {
+          heading: "Pagos",
+          paragraphs: [
+            "Los cobros en línea los procesa Wompi (tarjetas, PSE, Nequi y Bancolombia). New Muscle no almacena números de tarjeta.",
+            "La referencia del pedido aparece en la pantalla de resultado y en la confirmación de Wompi. Guárdala para devoluciones o soporte.",
+          ],
         },
         {
           heading: "Uso del sitio",

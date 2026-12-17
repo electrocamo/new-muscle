@@ -13,6 +13,8 @@ type Availability = "in" | "out";
 
 type CatalogExplorerProps = {
   products: Product[];
+  /** When set, name search runs against this list instead of `products`. */
+  searchScope?: Product[];
   title?: string;
   showPromo?: boolean;
   viewAllHref?: string;
@@ -20,6 +22,7 @@ type CatalogExplorerProps = {
 
 export function CatalogExplorer({
   products,
+  searchScope,
   title = "Ofertas especiales",
   showPromo = true,
   viewAllHref = "/catalogo",
@@ -37,6 +40,7 @@ export function CatalogExplorer({
   const [availability, setAvailability] = useState<Availability[]>([]);
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [search, setSearch] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filtered = useMemo(() => {
@@ -44,8 +48,11 @@ export function CatalogExplorer({
     const max = maxPrice === "" ? null : Number(maxPrice);
     const low = min !== null && max !== null && min > max ? max : min;
     const high = min !== null && max !== null && min > max ? min : max;
+    const query = search.trim().toLocaleLowerCase("es");
+    const source = query && searchScope ? searchScope : products;
 
-    return products.filter((product) => {
+    return source.filter((product) => {
+      if (query && !product.name.toLocaleLowerCase("es").includes(query)) return false;
       if (goal && !product.goals.includes(goal.id)) return false;
       if (selected.length > 0 && !selected.includes(product.category)) return false;
       if (availability.length === 1) {
@@ -56,7 +63,7 @@ export function CatalogExplorer({
       if (high !== null && Number.isFinite(high) && product.salePrice > high) return false;
       return true;
     });
-  }, [availability, goal, maxPrice, minPrice, products, selected]);
+  }, [availability, goal, maxPrice, minPrice, products, search, searchScope, selected]);
 
   function toggleCategory(id: CategoryId) {
     setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
@@ -71,10 +78,12 @@ export function CatalogExplorer({
     setAvailability([]);
     setMinPrice("");
     setMaxPrice("");
+    setSearch("");
     if (goalParam || categoryParam) router.replace(pathname, { scroll: false });
   }
 
-  const hasFilters = selected.length > 0 || availability.length > 0 || minPrice !== "" || maxPrice !== "" || Boolean(goal);
+  const hasFilters =
+    selected.length > 0 || availability.length > 0 || minPrice !== "" || maxPrice !== "" || search.trim() !== "" || Boolean(goal);
 
   return (
     <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-4 py-14 sm:px-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:py-20">
@@ -164,7 +173,7 @@ export function CatalogExplorer({
       </div>
 
       <div className="min-w-0">
-        <div className="mb-6 flex items-end justify-between gap-4">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.04em] uppercase sm:text-5xl">{title}</h2>
             <p className="mt-2 text-sm text-neutral-500">
@@ -176,6 +185,18 @@ export function CatalogExplorer({
             Ver todos
           </Link>
         </div>
+
+        <label className="mb-6 block">
+          <span className="sr-only">Buscar producto por nombre</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Buscar por nombre…"
+            autoComplete="off"
+            className="w-full border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-950 outline-none placeholder:text-neutral-400 focus:border-neutral-950"
+          />
+        </label>
 
         {filtered.length === 0 ? (
           <div className="border border-dashed border-neutral-300 bg-white px-6 py-16 text-center">

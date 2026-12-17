@@ -44,23 +44,23 @@ export const goals: Goal[] = [
   },
 ];
 
-export const products: Product[] = [
-  {
-    id: "ar-creatine",
-    slug: "ar-creatine",
-    name: "AR creatina",
-    image: "/products/arcreatine.png",
-    imageAlt: "Bote blanco de creatina",
-    price: 36,
-    salePrice: 120000,
-    category: "vitaminas",
-    goals: ["peso", "recuperacion"],
-    campaigns: ["black-november"],
-    inStock: true,
-    servings: "30 servicios",
-    surface: "dark",
-    summary: "La creatina (y en particular la combinación creatina con L-arginina o suplementos etiquetados como Creatina AR) sirve principalmente para aumentar la energía rápida, la fuerza, el flujo sanguíneo y el rendimiento en ejercicios de alta intensidad, además de favorecer el crecimiento muscular y la recuperación.",
-    details: [ ],
-  },
-  ...catalogOctoberProducts,
-];
+const arCreatine: Product = {
+  id: "ar-creatine",
+  slug: "ar-creatine",
+  name: "AR creatina",
+  image: "/products/arcreatine.png",
+  imageAlt: "Bote blanco de creatina",
+  price: 36,
+  salePrice: 120000,
+  category: "creatina",
+  goals: ["peso", "recuperacion"],
+  campaigns: ["black-november"],
+  inStock: true,
+  servings: "30 servicios",
+  surface: "dark",
+  summary:
+    "La creatina (y en particular la combinación creatina con L-arginina o suplementos etiquetados como Creatina AR) sirve principalmente para aumentar la energía rápida, la fuerza, el flujo sanguíneo y el rendimiento en ejercicios de alta intensidad, además de favorecer el crecimiento muscular y la recuperación.",
+  details: [],
+};
+
+export const products: Product[] = [arCreatine, ...catalogOctoberProducts];

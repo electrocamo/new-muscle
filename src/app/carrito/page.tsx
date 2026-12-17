@@ -1,4 +1,5 @@
 import { CartView } from "@/components/cart/cart-view";
+import { isWompiPublicConfigured } from "@/lib/wompi/config";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export default function CartPage() {
     <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-8">
       <h1 className="font-display text-5xl font-extrabold uppercase">Carrito</h1>
       <div className="mt-8">
-        <CartView />
+        <CartView wompiConfigured={isWompiPublicConfigured()} />
       </div>
     </section>
   );

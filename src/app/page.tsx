@@ -16,7 +16,7 @@ export default function HomePage() {
       <HeroSection />
       <section id="catalogo" className="scroll-mt-24 bg-[#f6f6f6]">
         <Suspense fallback={<p className="px-8 py-20 text-sm text-neutral-500">Cargando el catálogo…</p>}>
-          <CatalogExplorer products={homeProducts} viewAllHref="/catalogo" />
+          <CatalogExplorer products={homeProducts} searchScope={products} viewAllHref="/catalogo" />
         </Suspense>
       </section>
       <GoalsSection />
